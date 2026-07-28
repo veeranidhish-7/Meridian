@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F3EA;
+  --color-card: #FFFDF8;
+  --color-border-soft: #E6DFCF;
+  --color-ink: #241F1A;
+  --color-muted: #8A8171;
+  --color-emerald: #1E4335;
+  --color-emerald-tint: #EEF3EC;
+  --color-gold: #B8823D;
+  --color-wine: #8C3232;
+  --color-sage: #5B7A5B;
+}
