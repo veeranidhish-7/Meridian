@@ -2,7 +2,7 @@ import { Flame, Moon, LogOut } from "lucide-react"
 import { useAuth } from "../context/AuthContext"
 
 export default function TopBar() {
-  const { logout } = useAuth()
+  const { user, logout } = useAuth()
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     day: "numeric",
@@ -12,8 +12,9 @@ export default function TopBar() {
   return (
     <div className="flex justify-between items-center mb-5">
       <div>
-        <p className="font-serif text-xl text-ink">{today}</p>
-        <p className="text-xs text-muted flex items-center gap-1 mt-0.5">
+        <h1 className="font-serif text-2xl text-ink">Hello, {user?.name}</h1>
+        <p className="text-sm text-muted mt-0.5">{today}</p>
+        <p className="text-xs text-muted flex items-center gap-1 mt-1">
           <Flame size={13} className="text-gold" /> 6 day streak
         </p>
       </div>
