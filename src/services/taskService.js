@@ -48,3 +48,10 @@ export function loadArchive(userId) {
 export function saveArchive(userId, archive) {
   localStorage.setItem(archiveKey(userId), JSON.stringify(archive))
 }
+
+export function saveReflection(userId, dateStr, text) {
+  const archive = loadArchive(userId)
+  if (!archive[dateStr]) return
+  archive[dateStr].reflection = text
+  saveArchive(userId, archive)
+}

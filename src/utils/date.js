@@ -5,3 +5,9 @@ export function todayString() {
   const d = new Date()
   return d.toISOString().split("T")[0]
 }
+
+// Turns "2026-07-27" into something readable like "Jul 27"
+export function formatDateShort(dateStr) {
+  const date = new Date(dateStr + "T00:00:00")
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+}

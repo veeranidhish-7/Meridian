@@ -1,5 +1,6 @@
-import { Flame, Moon, LogOut } from "lucide-react"
+import { Flame, Moon, LogOut, Timer } from "lucide-react"
 import { useAuth } from "../context/AuthContext"
+import { Link } from "react-router-dom"
 
 export default function TopBar() {
   const { user, logout } = useAuth()
@@ -22,6 +23,14 @@ export default function TopBar() {
         <Moon size={18} className="text-muted cursor-pointer" />
         <LogOut size={18} className="text-muted cursor-pointer" onClick={logout} />
       </div>
+      <div className="flex gap-4 items-center">
+        <Link to="/focus" title="Focus mode">
+          <Timer size={18} className="text-muted cursor-pointer" />
+        </Link>
+        <Moon size={18} className="text-muted cursor-pointer" />
+        <LogOut size={18} className="text-muted cursor-pointer" onClick={logout} />
+      </div>
     </div>
+    
   )
 }
