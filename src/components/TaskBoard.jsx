@@ -20,17 +20,17 @@ export default function TaskBoard({ tasks, activeTaskId, secondsElapsed, isRunni
 
 
   if (tasks.length === 0) {
-    return (
-      <div className="bg-card border border-border-soft rounded-xl py-10 text-center">
-        <p className="text-sm text-muted">No tasks yet — add your first one above.</p>
-      </div>
-    )
-  }
+  return (
+    <div className="bg-card dark:bg-dark-card border border-border-soft dark:border-dark-border rounded-xl py-14 text-center">
+      <p className="text-base text-muted dark:text-dark-muted">No tasks yet — add your first one above.</p>
+    </div>
+  )
+}
 
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
       <SortableContext items={tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
-        <div className="bg-card border border-border-soft rounded-xl [&>*:first-child]:rounded-t-xl [&>*:last-child]:rounded-b-xl">
+        <div className="bg-card dark:bg-dark-card border border-border-soft dark:border-dark-border rounded-xl [&>*:first-child]:rounded-t-xl [&>*:last-child]:rounded-b-xl">
           {tasks.map((task) => (
             <TaskItem
               key={task.id}

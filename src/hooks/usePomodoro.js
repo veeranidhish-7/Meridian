@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from "react"
 import { playChime } from "../utils/sound"
 
-const WORK_SECONDS = 25 * 60
-const BREAK_SECONDS = 5 * 60
+const WORK_SECONDS = 25*60
+const BREAK_SECONDS = 5*60
 
 export function usePomodoro() {
   const [phase, setPhase] = useState("work")

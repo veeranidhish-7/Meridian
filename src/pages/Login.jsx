@@ -1,9 +1,11 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
+import TypewriterHeadline from "../components/TypewriterHeadline"
+import Brand from "../components/Brand"
 
 export default function Login() {
-  const [mode, setMode] = useState("login") // "login" or "signup"
+  const [mode, setMode] = useState("login")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -27,13 +29,26 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-ivory flex items-center justify-center">
-      <div className="w-full max-w-sm bg-card border border-border-soft rounded-xl p-8">
-        <h1 className="font-serif text-2xl text-ink mb-1">
-          {mode === "login" ? "Welcome back" : "Create your account"}
+    
+    <div className="min-h-screen bg-ivory dark:bg-dark-bg flex flex-col items-center justify-center px-4 py-12 relative">
+      <div className="absolute top-8 left-8">
+    <Brand />
+  </div>
+      <div className="flex flex-col items-center mb-10">
+        
+        <p className="text-lg text-gold dark:text-dark-gold tracking-wide mb-1">Welcome to</p>
+        <h1 className="text-6xl md:text-7xl text-ink dark:text-dark-ink mb-2 h-20 flex items-center">
+          <TypewriterHeadline />
         </h1>
-        <p className="text-sm text-muted mb-6">
-          {mode === "login" ? "Sign in to continue" : "Start your daily practice"}
+        <p className="text-lg text-gold dark:text-dark-gold tracking-wide mb-1">a daily focus practice</p>
+      </div>
+
+      <div className="w-full max-w-sm bg-card dark:bg-dark-card border border-border-soft dark:border-dark-border rounded-xl p-8">
+        <p className="text-base font-medium text-ink dark:text-dark-ink mb-1">
+          {mode === "login" ? "Sign in to continue" : "Create your account"}
+        </p>
+        <p className="text-sm text-muted dark:text-dark-muted mb-6">
+          {mode === "login" ? "Enter your details below" : "Start your daily practice"}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-3">
@@ -44,7 +59,7 @@ export default function Login() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full h-10 px-3 rounded-lg border border-border-soft bg-white text-sm text-ink outline-none focus:border-emerald"
+              className="w-full h-10 px-3 rounded-lg border border-border-soft dark:border-dark-border bg-white dark:bg-dark-input text-sm text-ink dark:text-dark-ink placeholder:text-muted dark:placeholder:text-dark-muted outline-none focus:border-emerald"
             />
           )}
           <input
@@ -53,7 +68,7 @@ export default function Login() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full h-10 px-3 rounded-lg border border-border-soft bg-white text-sm text-ink outline-none focus:border-emerald"
+            className="w-full h-10 px-3 rounded-lg border border-border-soft dark:border-dark-border bg-white dark:bg-dark-input text-sm text-ink dark:text-dark-ink placeholder:text-muted dark:placeholder:text-dark-muted outline-none focus:border-emerald"
           />
           <input
             type="password"
@@ -62,24 +77,24 @@ export default function Login() {
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength={6}
-            className="w-full h-10 px-3 rounded-lg border border-border-soft bg-white text-sm text-ink outline-none focus:border-emerald"
+            className="w-full h-10 px-3 rounded-lg border border-border-soft dark:border-dark-border bg-white dark:bg-dark-input text-sm text-ink dark:text-dark-ink placeholder:text-muted dark:placeholder:text-dark-muted outline-none focus:border-emerald"
           />
 
-          {error && <p className="text-sm text-wine">{error}</p>}
+          {error && <p className="text-sm text-wine dark:text-dark-wine">{error}</p>}
 
           <button
             type="submit"
-            className="w-full h-10 rounded-lg bg-emerald text-ivory text-sm font-medium mt-2 cursor-pointer"
+            className="w-full h-10 rounded-lg bg-emerald dark:bg-dark-emerald text-ivory dark:text-dark-ink text-sm font-medium mt-2 cursor-pointer"
           >
             {mode === "login" ? "Sign in" : "Sign up"}
           </button>
         </form>
 
-        <p className="text-xs text-muted mt-5 text-center">
+        <p className="text-xs text-muted dark:text-dark-muted mt-5 text-center">
           {mode === "login" ? "Don't have an account? " : "Already have an account? "}
           <button
             onClick={() => setMode(mode === "login" ? "signup" : "login")}
-            className="text-emerald font-medium cursor-pointer"
+            className="text-emerald dark:text-dark-sage font-medium cursor-pointer"
           >
             {mode === "login" ? "Sign up" : "Sign in"}
           </button>

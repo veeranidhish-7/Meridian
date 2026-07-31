@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-dark-bg: #1A1613;
+--color-dark-card: #211C17;
+--color-dark-input: #241F19;
+--color-dark-border: #2E2822;
+--color-dark-ink: #EDE6D9;
+--color-dark-muted: #8F8574;
+--color-dark-faint: #4A4437;
+--color-dark-emerald: #2E5544;
+--color-dark-emerald-tint: rgba(46, 85, 68, 0.18);
+--color-dark-gold: #C99B52;
+--color-dark-wine: #A8514F;
+--color-dark-sage: #7FA88F;
+}
+
 @theme {
   --color-ivory: #F7F3EA;
   --color-card: #FFFDF8;

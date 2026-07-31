@@ -55,3 +55,15 @@ export function saveReflection(userId, dateStr, text) {
   archive[dateStr].reflection = text
   saveArchive(userId, archive)
 }
+
+function todayReflectionKey(userId) {
+  return `meridian_today_reflection_${userId}`
+}
+
+export function loadTodayReflection(userId) {
+  return localStorage.getItem(todayReflectionKey(userId)) || ""
+}
+
+export function saveTodayReflection(userId, text) {
+  localStorage.setItem(todayReflectionKey(userId), text)
+}
